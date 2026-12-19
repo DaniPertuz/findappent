@@ -31,7 +31,7 @@ const ModalHeader: FC<
       <ModalHideButton closeIcon={closeIcon!} onPress={onPress!} />
       {title?.length !== 0 && <ModalTitle title={title!} />}
       {profile && (
-        <Pressable onPress={handlePress} disabled={main}>
+        <Pressable onPress={handlePress} disabled={main} style={{ maxWidth: '25%' }}>
           <Footnote customColor={colors.mainText}>
             {main ? 'Imagen principal' : 'Establecer como principal'}
           </Footnote>
