@@ -14,7 +14,8 @@ const styles = StyleSheet.create({
   userPhoto: {
     borderRadius: 20,
     height: 450,
-    width: 350,
+    width: 320,
+    resizeMode: 'contain',
   },
 });
 
