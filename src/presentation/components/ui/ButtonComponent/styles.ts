@@ -4,7 +4,6 @@ export const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
     borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    padding: 12,
   },
 });
