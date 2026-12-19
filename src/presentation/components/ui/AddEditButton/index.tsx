@@ -1,5 +1,6 @@
 import React, { FC, useContext } from 'react';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import { getIconUrl } from '../../../../utils/icon-url';
 import { ThemeContext } from '../../../theme/ThemeContext';
 
@@ -12,9 +13,13 @@ const AddEditButton: FC<Props> = ({ edit, onPress }) => {
   const { currentTheme } = useContext(ThemeContext);
   return (
     <Pressable onPress={onPress}>
-      <Image
+      <FastImage
+        source={{
+          uri: getIconUrl(edit ? 'edit' : 'camera-plus', currentTheme, true),
+          priority: 'normal',
+          cache: 'immutable',
+        }}
         style={styles.iconSize}
-        source={{ uri: getIconUrl(edit ? 'edit' : 'camera-plus', currentTheme, true) }}
       />
     </Pressable>
   );

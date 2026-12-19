@@ -12,7 +12,7 @@ const ProfileHeader: FC<{ user: IUser | undefined; }> = ({ user }) => {
     <>
       <ThemeToggleButton />
       <View style={styles.container}>
-        <ProfilePicture photoUri={user?.photo!} styles={styles.picture} onPress={() => setModalVisible(true)} />
+        <ProfilePicture photoUri={user?.photo!} style={styles.picture} onPress={() => setModalVisible(true)} />
         <ProfileHeaderTitle />
       </View>
       <ProfilePictureModal modalVisible={modalVisible} setModalVisible={setModalVisible} />

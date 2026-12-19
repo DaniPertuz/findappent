@@ -1,6 +1,6 @@
 import React, { FC, useContext } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
-import { BodySmall, Footnote } from '../../../ui';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { BodySmall, CustomImage, Footnote } from '../../../ui';
 import { ThemeContext } from '../../../../theme/ThemeContext';
 
 interface Props {
@@ -10,7 +10,12 @@ interface Props {
   onPress?: () => void;
 }
 
-const DashboardUserPropItem: FC<Props> = ({ iconUrl, title, subtitle, onPress }) => {
+const DashboardUserPropItem: FC<Props> = ({
+  iconUrl,
+  title,
+  subtitle,
+  onPress,
+}) => {
   const { colors, currentTheme } = useContext(ThemeContext);
   const bgItem = {
     backgroundColor: colors.white,
@@ -20,7 +25,7 @@ const DashboardUserPropItem: FC<Props> = ({ iconUrl, title, subtitle, onPress })
   return (
     <View style={[bgItem, styles.container]}>
       <Pressable style={styles.pressableContainer} onPress={onPress}>
-        <Image source={{ uri: iconUrl }} style={styles.iconSize} />
+        <CustomImage icon={iconUrl} style={styles.iconSize} />
         <BodySmall customColor={colors.mainText}>{title}</BodySmall>
         <Footnote customColor={colors.mainText}>{subtitle}</Footnote>
       </Pressable>

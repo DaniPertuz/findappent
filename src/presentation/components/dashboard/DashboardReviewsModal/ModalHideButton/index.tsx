@@ -1,5 +1,6 @@
 import React, { FC, useContext } from 'react';
-import { Pressable, View, Image, StyleSheet } from 'react-native';
+import { Pressable, View, StyleSheet } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import { getIconUrl } from '../../../../../utils/icon-url';
 import { ThemeContext } from '../../../../theme/ThemeContext';
 
@@ -13,7 +14,14 @@ const ModalHideButton: FC<Props> = ({ closeIcon, onPress }) => {
   return (
     <Pressable onPress={onPress}>
       <View style={styles.container}>
-        <Image source={{ uri: getIconUrl(closeIcon, currentTheme, true) }} style={styles.size} />
+        <FastImage
+          source={{
+            uri: getIconUrl(closeIcon, currentTheme, true),
+            priority: 'normal',
+            cache: 'immutable',
+          }}
+          style={styles.size}
+        />
       </View>
     </Pressable>
   );

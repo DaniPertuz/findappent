@@ -7,12 +7,15 @@ import ModalTitle from '../../dashboard/DashboardReviewsModal/ModalTitle';
 import Footnote from '../Footnote';
 import { ThemeContext } from '../../../theme/ThemeContext';
 
-const ModalHeader: FC<ModalProps & {
-  main?: boolean,
-  imgs?: ProductImage[],
-  onPress: () => void,
-  onSetMain?: (uri: string) => void;
-}> = ({ closeIcon, main, title, uri, onPress, onSetMain }) => {
+const ModalHeader: FC<
+  ModalProps & {
+    main?: boolean;
+    imgs?: ProductImage[];
+    onPress: () => void;
+    onSetMain?: (uri: string) => void;
+    profile?: boolean;
+  }
+> = ({ closeIcon, main, title, uri, onPress, onSetMain, profile }) => {
   const { colors } = useContext(ThemeContext);
 
   const handlePress = () => {
@@ -23,14 +26,17 @@ const ModalHeader: FC<ModalProps & {
   };
 
   return (
-    <View style={[{ backgroundColor: colors.background }, styles.modalContainer]}>
+    <View
+      style={[{ backgroundColor: colors.background }, styles.modalContainer]}>
       <ModalHideButton closeIcon={closeIcon!} onPress={onPress!} />
       {title?.length !== 0 && <ModalTitle title={title!} />}
-      <Pressable onPress={handlePress} disabled={main}>
-        <Footnote customColor={colors.mainText}>
-          {main ? 'Imagen principal' : 'Establecer como principal'}
-        </Footnote>
-      </Pressable>
+      {profile && (
+        <Pressable onPress={handlePress} disabled={main}>
+          <Footnote customColor={colors.mainText}>
+            {main ? 'Imagen principal' : 'Establecer como principal'}
+          </Footnote>
+        </Pressable>
+      )}
     </View>
   );
 };

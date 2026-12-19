@@ -1,22 +1,40 @@
 import React, { FC, useContext } from 'react';
-import { Image, ImageStyle, Pressable, StyleProp } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { FastImageProps } from 'react-native-fast-image';
+import { CustomImage } from '../../../ui';
 import { getIconUrl } from '../../../../../utils/icon-url';
 import { ThemeContext } from '../../../../theme/ThemeContext';
 
 interface Props {
   photoUri: string;
   onPress?: () => void;
-  styles: StyleProp<ImageStyle>;
+  style?: FastImageProps['style'];
 }
 
-const ProfilePicture: FC<Props> = ({ photoUri, onPress, styles }) => {
+const ProfilePicture: FC<Props> = ({ photoUri, onPress, style }) => {
   const { currentTheme } = useContext(ThemeContext);
 
   return (
     <Pressable onPress={onPress}>
-      <Image source={{ uri: photoUri ?? getIconUrl('fa_blue', currentTheme, false) }} style={styles} />
+      <CustomImage
+        icon={
+          photoUri.trim() !== ''
+            ? photoUri
+            : getIconUrl('fa_blue', currentTheme, false)
+        }
+        style={style || styles.mainPhoto}
+      />
     </Pressable>
   );
 };
+
+const styles = StyleSheet.create({
+  mainPhoto: {
+    alignSelf: 'center',
+    borderRadius: 32,
+    height: 62,
+    width: 62,
+  },
+});
 
 export default ProfilePicture;

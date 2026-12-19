@@ -1,7 +1,7 @@
 import React, { FC, useContext } from 'react';
-import { View, StyleSheet, Image } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Footnote } from '../../ui';
+import { CustomImage, Footnote } from '../../ui';
 import { getIconUrl } from '../../../../utils/icon-url';
 import { ThemeContext } from '../../../theme/ThemeContext';
 
@@ -14,28 +14,27 @@ const SubscriptionBadge: FC<Props> = ({ level }) => {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={(level === '3')
-          ? ['#D6B238', '#F6E074']
-          : (level === '2')
+        colors={
+          level === '3'
+            ? ['#D6B238', '#F6E074']
+            : level === '2'
             ? ['#B8B8B8', '#E2E2E2']
-            : ['#C08E5E', '#FAC294']}
+            : ['#C08E5E', '#FAC294']
+        }
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        style={styles.linearGradient}
-      >
-        <Image
+        style={styles.linearGradient}>
+        <CustomImage
+          icon={getIconUrl(
+            level === '3'
+              ? 'trophy'
+              : level === '2'
+              ? 'medium-level'
+              : 'basic-level',
+            currentTheme,
+            false,
+          )}
           style={styles.badgeIcon}
-          source={{
-            uri: getIconUrl(
-              (level === '3')
-                ? 'trophy'
-                : (level === '2')
-                  ? 'medium-level'
-                  : 'basic-level',
-              currentTheme,
-              false
-            ),
-          }}
         />
         <Footnote>Nivel {level}</Footnote>
       </LinearGradient>

@@ -54,7 +54,7 @@ const ProfilePictureModal: FC<ModalProps> = ({ modalVisible, setModalVisible }) 
       }}
     >
       <PictureContainer>
-        <ModalHeader title={'Foto de perfil'} closeIcon={'close'} onPress={() => setModalVisible!(false)} />
+        <ModalHeader title={'Foto de perfil'} closeIcon={'close'} onPress={() => setModalVisible!(false)} profile />
         <ModalProfilePictureContainer>
           <ProfilePictureModalContainer profileImagePath={profileImagePath} />
           <PicturePickerButtons

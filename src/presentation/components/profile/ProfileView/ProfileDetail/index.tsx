@@ -1,7 +1,7 @@
 import React, { FC, useContext } from 'react';
-import { View, Image, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import ProfileLabelContainer from '../ProfileLabelContainer';
-import { BodySmall, Caption2 } from '../../../ui';
+import { BodySmall, Caption2, CustomImage } from '../../../ui';
 import { ThemeContext } from '../../../../theme/ThemeContext';
 
 interface Props {
@@ -17,7 +17,7 @@ const ProfileDetail: FC<Props> = ({ label, icon, text }) => {
     <ProfileLabelContainer>
       <Caption2 customColor={colors.gray}>{label}</Caption2>
       <View style={styles.container}>
-        <Image source={{ uri: icon }} style={styles.detailIcon} />
+        <CustomImage icon={icon} style={styles.detailIcon} />
         <BodySmall customColor={colors.mainText}>{text}</BodySmall>
       </View>
     </ProfileLabelContainer>
