@@ -1,10 +1,13 @@
 import { ImagePickerResponse } from 'react-native-image-picker';
 import sha1 from 'sha1';
-import { CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, CLOUDINARY_CLOUD_NAME, CLOUDINARY_DESTROY_PIC_URL, CLOUDINARY_UPLOAD_PIC_URL, CLOUDINARY_UPLOAD_PRESET } from '@env';
-
-const headers = {
-  'Content-Type': 'multipart/form-data',
-};
+import {
+  CLOUDINARY_API_KEY,
+  CLOUDINARY_API_SECRET,
+  CLOUDINARY_CLOUD_NAME,
+  CLOUDINARY_DESTROY_PIC_URL,
+  CLOUDINARY_UPLOAD_PIC_URL,
+  CLOUDINARY_UPLOAD_PRESET,
+} from '@env';
 
 interface CloudinaryOpsProps {
   data: ImagePickerResponse;
@@ -14,12 +17,20 @@ interface CloudinaryOpsProps {
   existingImg: string | string[] | undefined;
 }
 
-export const handleUpdateCloudinaryPic = async ({ data, userId, profile, deleteExisting, existingImg }: CloudinaryOpsProps): Promise<string[]> => {
+export const handleUpdateCloudinaryPic = async ({
+  data,
+  userId,
+  profile,
+  deleteExisting,
+  existingImg,
+}: CloudinaryOpsProps): Promise<string[]> => {
   try {
     let pics: string[] = [];
 
     if (deleteExisting && existingImg) {
-      const imagesToDelete = Array.isArray(existingImg) ? existingImg : [existingImg];
+      const imagesToDelete = Array.isArray(existingImg)
+        ? existingImg
+        : [existingImg];
       for (const img of imagesToDelete) {
         await deleteCloudinaryPic(img);
       }
@@ -27,13 +38,17 @@ export const handleUpdateCloudinaryPic = async ({ data, userId, profile, deleteE
       pics = Array.isArray(existingImg) ? [...existingImg] : [existingImg];
     }
 
-    if (!data?.assets?.length) { return pics; }
+    if (!data?.assets?.length) {
+      return pics;
+    }
 
     for (let i = 0; i < data.assets.length; i++) {
       const element = data.assets[i];
       const { uri, type, fileName } = element;
 
-      if (uri?.startsWith('http')) { continue; }
+      if (uri?.startsWith('http')) {
+        continue;
+      }
 
       const isVideo = type?.startsWith('video');
 
@@ -46,16 +61,30 @@ export const handleUpdateCloudinaryPic = async ({ data, userId, profile, deleteE
       const uploadData = new FormData();
       uploadData.append('file', fileToUpload);
       uploadData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-      uploadData.append('folder', `findapp/users/${userId}/${profile ? 'profile' : isVideo ? 'videos' : 'gallery'}`);
+      uploadData.append(
+        'folder',
+        `findapp/users/${userId}/${
+          profile ? 'profile' : isVideo ? 'videos' : 'gallery'
+        }`,
+      );
 
       const upload = await fetch(CLOUDINARY_UPLOAD_PIC_URL, {
         method: 'POST',
-        headers,
         body: uploadData,
       });
 
-      const { secure_url } = await upload.json();
-      if (secure_url) { pics.push(secure_url); }
+      const result = await upload.json();
+
+      if (!upload.ok || !result.secure_url) {
+        throw new Error(
+          result.error?.message || 'No se pudo subir la imagen a Cloudinary',
+        );
+      }
+
+      const { secure_url } = result;
+      if (secure_url) {
+        pics.push(secure_url);
+      }
     }
 
     return pics;
@@ -87,7 +116,6 @@ export const deleteCloudinaryPic = async (img: string) => {
 
     await fetch(CLOUDINARY_DESTROY_PIC_URL, {
       method: 'POST',
-      headers,
       body: destroyData,
     });
   } catch (error) {
