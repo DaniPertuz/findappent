@@ -15,37 +15,22 @@ const ProfilePictureModal: FC<ModalProps> = ({
   modalVisible,
   setModalVisible,
 }) => {
-  const [displayThumb, setDisplayThumb] = useState(false);
   const [isUploaded, setIsUploaded] = useState(false);
   const user = useAuthStore(state => state.authResponse.user);
   const { currentTheme } = useContext(ThemeContext);
   const {
     loading,
     profilePicture,
-    setProfilePicture,
     selectProfilePicture,
     takeProfilePicture,
     uploadPicture,
   } = usePlaceGallery();
 
   useEffect(() => {
-    const hasProfileAssets = profilePicture?.assets !== undefined;
-    if (user?.photo?.length! > 0) {
-      setDisplayThumb(false);
-    } else if (modalVisible) {
-      setDisplayThumb(!hasProfileAssets);
-    } else {
-      setDisplayThumb(hasProfileAssets);
-      setProfilePicture(undefined);
-    }
-  }, [modalVisible, profilePicture, setProfilePicture, user]);
-
-  useEffect(() => {
-    if (!modalVisible) {
-      setProfilePicture(undefined);
-      setIsUploaded(false);
-    }
-  }, [modalVisible, setProfilePicture]);
+  if (isUploaded && !loading) {
+    setModalVisible!(false);
+  }
+}, [isUploaded, loading, setModalVisible]);
 
   useEffect(() => {
     if (!loading) {
@@ -53,10 +38,14 @@ const ProfilePictureModal: FC<ModalProps> = ({
     }
   }, [loading, setModalVisible]);
 
-  const profileImagePath =
-    displayThumb || user?.photo?.length === 0
-      ? { uri: getIconUrl('fa_blue', currentTheme, false) }
-      : { uri: profilePicture ? profilePicture.assets?.[0]?.uri : user?.photo };
+  const selectedImageUri = profilePicture?.assets?.[0]?.uri;
+
+  const profileImagePath = {
+    uri:
+      selectedImageUri ||
+      user?.photo ||
+      getIconUrl('fa_blue', currentTheme, false),
+  };
 
   return (
     <Modal
