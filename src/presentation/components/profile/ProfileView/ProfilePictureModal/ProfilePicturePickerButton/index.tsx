@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   imagePickerIcon: {
-    height: 40,
-    width: 40,
+    height: 30,
+    width: 30,
   },
 });
 
