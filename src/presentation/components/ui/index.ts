@@ -7,6 +7,7 @@ export { default as ButtonComponent } from './ButtonComponent';
 export { default as Callout } from './Callout';
 export { default as Caption1 } from './Caption1';
 export { default as Caption2 } from './Caption2';
+export { default as CustomImage } from './CustomImage';
 export { default as Footnote } from './Footnote';
 export { default as H1 } from './H1';
 export { default as H2 } from './H2';
